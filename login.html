@@ -1,570 +1,196 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="utf-8">
     <meta http-equiv="pragma" content="no-cache" />
     <meta http-equiv="expires" content="-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>صفحة الدخول للشبكة</title>
+    <title>شبكة الرصاص — تسجيل الدخول</title>
+    <meta name="description" content="صفحة تسجيل الدخول لشبكة الرصاص للإنترنت اللاسلكي">
+    <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="style/style.css">
-	<script src="js/getcookie.js"></script>
-
-
-    <script>
-        //كود الدخول الاساسي , من هنا يتم تغيير نوعية الصفحة
-        //1 تعني كلمة مرور واسم مستخدم , يتم في هذه الطريقه عرض مربع كلمة المرور
-        //2 تعني كلمة مرور مشابهه لاسم المستخدم , يتم في هذه الطريقه اخفاء مربع كلمة المرور
-        //3 تعني كلمة مرور فارغة , يتم في هذه الحالة اخفاء كلمة المرور
-
-        var pagetype = 3;
-        function logingo(typep, u, p) {
-            if (typep == 1) {
-                document.sendin.password.value = hexMD5('$(chap-id)' + p + '$(chap-challenge)');
-                rem(u, p);
-            } else if (typep == 2) {
-                document.sendin.password.value = hexMD5('$(chap-id)' + u + '$(chap-challenge)');
-                rem(u, u);
-            } else if (typep == 3) {
-                document.sendin.password.value = hexMD5('$(chap-id)' + "" + '$(chap-challenge)');
-                rem(u, "");
-            }
-        }
-        function doLogin() {
-            convertToArabic2(login.username);
-            convertToArabic2(login.password);
-
-            var u = document.login.username.value;
-            document.sendin.username.value = u;
-
-            var p = document.login.password.value;
-            logingo(pagetype, u, p);
-		setCookie("spexd",document.login.domain.value,(8640*30))
-		document.sendin.domain.value = document.login.domain.value;
-            document.sendin.submit();
-            return false;
-        }
-
-        function loadpage(typep) {
-            if (typep == 1) {
-            } else if (typep == 2) {
-                var x = document.getElementById("img");
-                x.style.display = "none";
-                var xs = document.getElementById("pwd");
-                xs.type = "hidden";
-                //متشابهات
-            } else if (typep == 3) {
-                //كلمة مرور فارغة
-                var x = document.getElementById("img");
-                x.style.display = "none";
-                var xs = document.getElementById("pwd");
-                xs.type = "hidden";
-            }
-        }
-        //حفظ الكوكيز في المتصفح
-        function rem(u, p) {
-            var uname = u;
-            var paswd = p;
-            var date = new Date();
-            date.setTime(date.getTime() + (5 * 1000));
-            var expires = date.toGMTString();
-            date.setTime(date.getTime() + (259200 * 1000 * 33));
-            var expire = date.toGMTString();
-            document.cookie = 'uname=' + uname + ';expires=' + expire + '';
-            document.cookie = 'paswd=' + paswd + ';expires=' + expire + '';
-            document.cookie = 'error=1;expires=' + expires + '';
-            return "";
-        }
-
-
-        //حظر المخترقين
-        function setCookie(cname, cvalue, exdays) {
-            var d = new Date();
-            d.setTime(d.getTime() + (exdays * 10 * 1000));
-            var expires = "expires=" + d.toGMTString();
-            document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
-        }
-
-        function getCookie(cname) {
-            var name = cname + "=";
-            var decodedCookie = decodeURIComponent(document.cookie);
-            var ca = decodedCookie.split(';');
-            for (var i = 0; i < ca.length; i++) {
-                var c = ca[i];
-                while (c.charAt(0) == ' ') {
-                    c = c.substring(1);
-                }
-                if (c.indexOf(name) == 0) {
-                    return c.substring(name.length, c.length);
-                }
-            }
-            return "";
-        }
-
-        function checkCookie() {
-             var user = getCookie("hacker");
-             if (user >= 10) {
-                 window.location = "hacker.html";
-             } else {
-                 var counts;
-                 counts = Number(user);
-                 setCookie("hacker", counts + 1, 30);
-             }
-        }
-
-
-
-
-
-
-        function getCookieu() {
-            var date = new Date();
-            date.setTime(date.getTime() + (5 * 1000));
-            var expires = date.toGMTString();
-
-            var SP = document.cookie.split(';');
-            for (i = 0; i < SP.length; i++) {
-                name_value = SP[i];
-                str = name_value.substring(0, 6);
-
-                if (str.indexOf("uname") !== -1) {
-                    uname = name_value.split('=');
-                    uname = uname[1];
-                }
-
-                if (str.indexOf("paswd") !== -1) {
-
-                    paswd = name_value.split('=');
-                    paswd = paswd[1];
-                }
-
-                if (str.indexOf("error") !== -1) {
-                    return;
-                }
-
-            }
-                  var speed=getCookie("spexd");
-            if (uname != "") {
-                document.cookie = 'error=1;expires=' + expires + '';
-				window.location.href='login?username='+uname+'&domain='+speed+'&password='+paswd+'';
-               // window.location.href = 'login?username=' + uname + '&password=' + paswd + '';
-            }
-
-        }
-        getCookieu();
-
-        //تحويل الارقام العربية
-
-        function convertToArabic2(enNumbers) {
-            var x = enNumbers.value.replace("٠", "0").replace("١", "1").replace("٢", "2").replace("٣", "3").replace("٤", "4").replace("٥", "5").replace("٦", "6").replace("٧", "7").replace("٨", "8").replace("٩", "9").replace(" ", "").replace("٠", "0").replace("١", "1").replace("٢", "2").replace("٣", "3").replace("٤", "4").replace("٥", "5").replace("٦", "6").replace("٧", "7").replace("٨", "8").replace("٩", "9").replace(" ", "").replace("٠", "0").replace("١", "1").replace("٢", "2").replace("٣", "3").replace("٤", "4").replace("٥", "5").replace("٦", "6").replace("٧", "7").replace("٨", "8").replace("٩", "9").replace(" ", "").replace("٠", "0").replace("١", "1").replace("٢", "2").replace("٣", "3").replace("٤", "4").replace("٥", "5").replace("٦", "6").replace("٧", "7").replace("٨", "8").replace("٩", "9").replace(" ", "").replace("٠", "0").replace("١", "1").replace("٢", "2").replace("٣", "3").replace("٤", "4").replace("٥", "5").replace("٦", "6").replace("٧", "7").replace("٨", "8").replace("٩", "9").replace(" ", "").toLowerCase();
-            enNumbers.value = x;
-        }
-
-        function showAlert(message) {
-            document.getElementById("alertMessage").innerHTML = message;
-            document.getElementById("alertContainer").style.display = "flex";
-        }
-
-        function closeAlert() {
-            document.getElementById("alertContainer").style.display = "none";
-            document.getElementById("alertMessage").innerHTML = "";
-        }
-
-        function price() {
-            showAlert(`
-<h1><i class="fa fa-credit-card faa-flash animated"></i> اسعار الكروت</h1>
-<table dir="rtl" class="table" style="font-size:20px" ;="" cellpadding="2" align="right">
-				<tbody><tr class="auto-style19" style="" ;="">
-					<td class="auto-style18">السعر</td>
-					<td class="auto-style18">الوقت</td>
-					<td class="auto-style18">الصلاحية</td>
-					<td class="auto-style18">التحميل</td>
-                    </tr>
-				<tr>
-					<td class="auto-style20"><strong>100 ريال</strong></td>
-					<td class="auto-style20"><strong>4h </strong></td>
-					<td class="auto-style20"><strong>3d </strong></td>
-						<td class="auto-style20"><strong>300 ميجا </strong></td>
-				</tr>
-				<tr>
-					<td class="auto-style20"><strong>150 ريال</strong></td>
-					<td class="auto-style20"><strong>6h </strong></td>
-					<td class="auto-style20"><strong>3d </strong></td>
-						<td class="auto-style20"><strong>600 ميجا </strong></td>
-				</tr>
-								<tr>
-					<td class="auto-style20"><strong>250 ريال</strong></td>
-					<td class="auto-style20"><strong>10h </strong></td>
-					<td class="auto-style20"><strong>5d </strong></td>
-						<td class="auto-style20"><strong>1000 ميجا </strong></td>
-				</tr>
-				<tr>
-					<td class="auto-style20"><strong>300 ريال</strong></td>
-					<td class="auto-style20"><strong>48h </strong></td>
-					<td class="auto-style20"><strong>2d </strong></td>
-						<td class="auto-style20"><strong>2000 ميجا </strong></td>
-				</tr>
-								<tr>
-					<td class="auto-style20"><strong>500 ريال</strong></td>
-					<td class="auto-style20"><strong>25h </strong></td>
-					<td class="auto-style20"><strong>12d </strong></td>
-						<td class="auto-style20"><strong>2500 ميجا </strong></td>
-				</tr>
-			</tbody></table>
-`);
-        }
-        function servers() {
-            showAlert(` <div  dir="rtl" style="color:white; font-size:20px" ;="" cellpadding="2" align="center" class="panel">
-
-<p> <b> يوجد لدينا خدمة توصيل مودمات الي المنازل </b>
-    <br>
-    <br>
-<p> <b> بث مباشر لجميع المباريات</b>
-    <br>
-    <br>
-<p> <b> أستراحة مجانية</b>
-    <br>
-</p>
-<p> <b> تطوير مستمر وتحسين الخدمة</b>
-    <br>
-</p>
-<br>
-<p> <b> أستراحة مجانية </b>
-    <br>
-    <br>
-</p>
-
-<p><b> و المزيد من الخدمات </b>
-    <br>
-
-
-</p>
-</div>`);
-        }
-    </script>
-    <style>
-        #alertContainer {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 9999;
-        }
-
-        #alertBox {
-            background-color: rgba(7, 69, 107, 0.8);
-            padding: 20px;
-            height: auto;
-            border-radius: 20px;
-            font-size: 40px;
-            text-align: center;
-        }
-
-        #alertMessage {
-            margin-bottom: 10px;
-        }
-
-        button {
-            width: 100%;
-            background-color:
-                #92d097;
-            border: 1px solid white;
-            border-radius: 6px;
-            padding: 10px 20px;
-            font-size: 14px;
-            margin-top: 20px;
-        }
-						 #se {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    width: 11%;
-    margin: 0;
- margin-right: 280px;
-    border: 1px solid #44240d;
-    border-radius: 10px 0 0 10px;
-    height: 30px;
-    background: url(js/h.svg) no-repeat center/100%;
-    background-color: rgba(255, 255, 255, 0.574);
-    outline: 0;
-  }
-    </style>
-
+    <script src="js/getcookie.js"></script>
+    <script src="js/app.js"></script>
 </head>
 
-<body onload="checkCookie(),loaded();">
+<body onload="checkCookie(),initAdsCarousel(),initPreviousCards(),initSavedSpeed();">
 
-    <!-- two other colors
-
-<body class="lite">
-<body class="dark">
-
--->
+    <!-- الأشكال المتحركة في الخلفية -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
 
     $(if chap-id)
     <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
         <input type="hidden" name="username" />
         <input type="hidden" name="password" />
+        <input type="hidden" name="domain" />
         <input type="hidden" name="dst" value="$(link-orig)" />
         <input type="hidden" name="popup" value="true" />
     </form>
 
     <script src="/md5.js"></script>
-    <script>
-
-
-    </script>
     $(endif)
+
     <div class="ie-fixMinHeight">
         <div class="main">
             <div class="wrap animated fadeIn">
-                <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()"
-                    $(endif)>
+                <form name="login" action="$(link-login-only)" method="post"
+                    $(if chap-id) onSubmit="return doLogin()" $(endif)>
                     <input type="hidden" name="dst" value="$(link-orig)" />
                     <input type="hidden" name="popup" value="true" />
 
-                    <!-- 		-->
-
-                    <img src="img/logo.png" width="100%"/>
-                    <div class="box" >
-                        <div id="ads" style="min-height: 250px; height: 350px;  margin: 20px 5px ; background-size: contain;background-repeat: no-repeat;
-  background-position: center;" class="box">
-                        </div>
+                    <!-- الشعار -->
+                    <div class="logo-wrapper">
+                        <img src="img/logo.png" alt="شبكة الرصاص" class="logo" />
                     </div>
-                    <script>
-                        const imageFolder = "ads/";
 
-                        const images = ["1.jpg"];
+                    <!-- الإعلانات -->
+                    <div id="ads" class="ads-carousel"></div>
 
-                        const interval = 3000;
+                    <!-- شريط الأخبار -->
+                    <div class="ticker-wrap">
+                        <div class="ticker">يمكنك الآن متابعة جميع المباريات في البث المباشر بجودة عالية بدون أي تقطيع ⚽</div>
+                    </div>
 
-                        const imageContainer = document.getElementById("ads");
-
-                        let currentIndex = 0;
-
-                        function loadCurrentImage() {
-                            const imagePath = imageFolder + images[currentIndex];
-                            imageContainer.style.backgroundImage = `url('${imagePath}')`;
-                        }
-                        function updateImage() {
-                            currentIndex = (currentIndex + 1) % images.length;
-                            loadCurrentImage();
-                        }
-                        loadCurrentImage();
-                        setInterval(updateImage, interval);
-                    </script>
-			<marquee behavior="rtl" direction="right" style="color: #FFFF00;     font-size: 24px;"> يمكنك الان متابة جميع المباريات في البث المباشر بجودة عالية بدون اي تقطيع </marquee>
-
-                    <p class="info $(if error)alert$(endif)">
-                        $(if error)
-
+                    <!-- رسالة الخطأ -->
+                    $(if error)
+                    <div class="info alert" id="errorMsg">
                         <script type="text/javascript">
                             <!--
                             var error = "$(error)";
                             if (error == "simultaneous session limit reached") {
-                            document.write("الكرت مستخدم في جهـاز آخر ");
+                                document.write("الكرت مستخدم في جهـاز آخر");
                             }
                             else if (error == "invalid password") {
-                            document.write("كلمـة المرور غير صحيحـه");
+                                document.write("كلمـة المرور غير صحيحـه");
                             }
                             else if (error == "no valid profile found") {
-                            document.write("انتهت صلاحية الرصيد");
+                                document.write("انتهت صلاحية الرصيد");
                             }
-                            else if(error.search("not found") != -1) {
-                            document.write(" المستخدم غير موجود");	
+                            else if (error.search("not found") != -1) {
+                                document.write("المستخدم غير موجود");
                             }
-                            else if(error.search("no more sessions are allowed for user") != -1) {
-                            document.write(" يرجى الانتظار 5 دقائق ثم عد المحاولة");	
+                            else if (error.search("no more sessions are allowed for user") != -1) {
+                                document.write("يرجى الانتظار 5 دقائق ثم أعد المحاولة");
                             }
                             else if (error == "uptime limit reached") {
-                            document.write("انتهى رصيـد هذا الكرت");
+                                document.write("انتهى رصيـد هذا الكرت");
                             }
                             else if (error == "invalid Calling-Station-Id") {
-                            document.write("لا يمكنك استخدام هذا الرقم , لأنه تم تخصيصة لجهـاز آخر");
+                                document.write("لا يمكنك استخدام هذا الرقم، لأنه تم تخصيصه لجهـاز آخر");
                             }
                             else if (error == "web browser did not send challenge response (try again, enable JavaScript)") {
-                            document.write("أعد المحاولة مرة أخرى , اذا ضهرت هذه الرسـاله مجدداً فيجب تفعيل الجافا سكربت في متصفحك");
+                                document.write("أعد المحاولة مرة أخرى، إذا ظهرت هذه الرسـاله مجدداً فيجب تفعيل الجافا سكربت في متصفحك");
                             }
                             else if (error == "download limit reached") {
-                            document.write("انتهى رصيـد هذا الكرت");
+                                document.write("انتهى رصيـد هذا الكرت");
                             }
                             else if (error == "transfer limit reached") {
-                            document.write("لقد استغرغت كامل رصيد الانترنت الخاص بهذا الكرت");
+                                document.write("لقد استنفذت كامل رصيد الإنترنت الخاص بهذا الكرت");
                             }
-                            else if(error.search("uptime limit reached") != -1) {
-                            document.write("انتهى رصيـد هذا الكرت");	
+                            else if (error.search("uptime limit reached") != -1) {
+                                document.write("انتهى رصيـد هذا الكرت");
                             }
-                            else document.write("$(error) ");
-                            
+                            else document.write("$(error)");
                              //-->
                         </script>
-
-                        $(endif)
-                    </p>
-<select id="speed" name="domain">
-          <option value="256K/512K">سرعة منخفضة</option>  
-                <option value="256K/768K">سرعة عادية</option>                
-                <option value="512K/1M"selected>سرعة متوسطة 1 ميجا</option>               
-                <option value="1M/2M">سرعة عالية 2 ميجا</option>  
-                 <option value="2M/4M">سرعة عالية جداً 4 ميجا</option>  				
-                 <option value="2M/10M">سرعة عالية فائقة 10 ميجا</option>
-                <option value="">كرت هوتسبوت </option>              
-
- </select> 
- <select id="se"> </select>
-
-                    <label>
-                        <img class="ico" src="user.svg" alt="#" />
-                        <input name="username" type="tel" style="text-align:center" placeholder="رقم الكرت"
-                            required=required />
-                    </label>
-                    <!--style="display:none;" -->
-                    <label>
-                        <img id="img" class="ico" src="password.svg" alt="#" />
-                        <input id="pwd" name="password" type="password" placeholder="كلمة المرور" />
-                    </label>
-
-                    <input type="submit" value="تسجيل الدخول" />
-                    $(if trial == 'yes')
-
-                    <br> <br>
-                    <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">
-                        <input type="submit" onclick="return true;" value="دخول مجاني" />
-                    </a>
-                    <br>
+                    </div>
                     $(endif)
 
-                    <a href="#"><button
-                            onclick="alert('الاستراحة مجانيه ولا تستهلك رصيد الكرت ,نرجوا لكم وقتاً ممتعاً');"
-                            type="button"
-                            style="width: 100%; background-color: #ffc107; border: 1px solid white; border-radius: 6px; padding: 10px 20px; font-size: 14px;"
-                            class="form-control display-7" id="username-form3-m">
-                            شاهد احدث الافــلام والمسلسلات عبر استراحه
-                            الشبكه</button></a>
+                    <!-- اختيار السرعة -->
+                    <select id="speed" name="domain">
+                        <option value="256K/512K">سرعة منخفضة</option>
+                        <option value="256K/768K">سرعة عادية</option>
+                        <option value="512K/1M" selected>سرعة متوسطة 1 ميجا</option>
+                        <option value="1M/2M">سرعة عالية 2 ميجا</option>
+                        <option value="2M/4M">سرعة عالية جداً 4 ميجا</option>
+                        <option value="2M/10M">سرعة فائقة 10 ميجا</option>
+                        <option value="">كرت هوتسبوت</option>
+                    </select>
+
+                    <!-- الكروت السابقة -->
+                    <select id="se"></select>
+
+                    <!-- حقل رقم الكرت -->
+                    <div class="input-group">
+                        <img class="ico" src="user.svg" alt="" />
+                        <input name="username" type="tel" class="input-field" style="text-align:center"
+                            placeholder="رقم الكرت" required />
+                    </div>
+
+                    <!-- حقل كلمة المرور -->
+                    <div class="input-group" id="pwd-group">
+                        <img id="img" class="ico" src="password.svg" alt="" />
+                        <input id="pwd" name="password" type="password" class="input-field"
+                            placeholder="كلمة المرور" />
+                    </div>
+
+                    <!-- زر تسجيل الدخول -->
+                    <input type="submit" value="تسجيل الدخول" id="loginBtn" />
+
+                    <!-- تجربة مجانية -->
+                    $(if trial == 'yes')
+                    <br>
+                    <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">
+                        <button type="button" class="btn btn-success" id="btn-trial"
+                            onclick="window.location.href=this.parentElement.href; return false;">
+                            🎁 دخول مجاني
+                        </button>
+                    </a>
+                    $(endif)
 
                     <script type="text/javascript">
                         loadpage(pagetype);
                     </script>
-                    <br>
-
-                    <br>
-                    <br>
-                    <a style="display:none;" href="2.jpg"><button type="button"
-                            style="width: 100%; background-color: #92d097; border: 1px solid white; border-radius: 6px; padding: 10px 20px; font-size: 14px;"
-                            class="form-control display-7" id="username-form3-m">
-                            الباقات ونقاط البيع
-                        </button></a>
-
-                    <div style="display: none;" id="alertContainer">
-                        <div id="alertBox">
-                            <p id="alertMessage"></p>
-                            <button onclick="closeAlert()">حسنا</button>
-                        </div>
-                    </div>
-
-                    <button type="button"
-                        style="width: 100%; background-color: #92d097; border: 1px solid white; border-radius: 6px; padding: 10px 20px; font-size: 14px;"
-                        onclick="price()" class="form-control display-7" id="username-form3-m">
-                        أسعار الكروت
-                    </button>
-                    <button type="button" onclick="servers()" class="form-control display-7" id="username-form3-m">
-                        خدماتنا
-                    </button>
-
                 </form>
+
+                <!-- أزرار الخدمات -->
+                <div class="services-grid">
+                    <button type="button" class="btn btn-gold" id="btn-rest"
+                        onclick="showAlert('<h1>🎬 الاستراحة</h1><p style=\'font-size:16px; line-height:2\'>الاستراحة مجانية ولا تستهلك رصيد الكرت<br>نرجو لكم وقتاً ممتعاً</p>');">
+                        🎬 شاهد أحدث الأفلام والمسلسلات عبر استراحة الشبكة
+                    </button>
+
+                    <button type="button" class="btn btn-success" id="btn-prices" onclick="price()">
+                        💳 أسعار الكروت
+                    </button>
+
+                    <button type="button" class="btn btn-info" id="btn-services" onclick="servers()">
+                        ⚡ خدماتنا
+                    </button>
+                </div>
+
+                <!-- نافذة منبثقة -->
+                <div style="display: none;" id="alertContainer">
+                    <div id="alertBox">
+                        <p id="alertMessage"></p>
+                        <button class="btn btn-primary" onclick="closeAlert()" style="margin-top:16px">حسناً</button>
+                    </div>
+                </div>
+
                 <br>
-                <h1><i class="fa fa-credit-card faa-flash animated"></i>
-                    تباع كروت الشبكة في جميع البقالات المجاورة
-                    بقالة التوفير ماركت أمام فلافل المعلم دوام 24 ساعه </h1>
-                <h2 class="info">
+
+                <!-- معلومات نقاط البيع -->
+                <h1>💳 تباع كروت الشبكة في جميع البقالات المجاورة — بقالة التوفير ماركت أمام فلافل المعلم دوام 24 ساعة</h1>
+
+                <!-- معلومات التواصل -->
+                <div class="contact-info">
                     للشكاوى والاقتراحات يرجى التواصل معنا
                     <br>
-                    <a style="color: #f2f2f2;text-decoration:none" href="tel:774967144">
-                        <font size="2">774967144</font>
-                    </a>
-					<a style="color: #f2f2f2;text-decoration:none" href="tel:770900041">
-                        <font size="2">735652525</font>
-                    </a>
-
-                    <br><br>
+                    <a class="contact-phone" href="tel:774967144">📞 774967144</a>
+                    <a class="contact-phone" href="tel:735652525">📞 735652525</a>
+                </div>
 
             </div>
         </div>
     </div>
 
     <script type="text/javascript">
-
-        function loaded() {
-            window.$crisp = []; window.CRISP_WEBSITE_ID = "3be22c2e-f1d6-40ab-9f50-23027ec36568"; (function () { d = document; s = d.createElement("script"); s.src = "https://client.crisp.chat/l.js"; s.async = 1; d.getElementsByTagName("head")[0].appendChild(s); })();
-        }
+        getCookieu();
     </script>
-    <style>
-        body {
 
-
-            background: #8e805e;
-            background: -webkit-linear-gradient(315deg, rgb(37 39 124) 0, rgba(64, 36, 36, 0) 70%), -webkit-linear-gradient(65deg, hsl(221deg 47% 85%) 10%, hsla(220.75, 34.93%, 26.52%, 0) 80%), -webkit-linear-gradient(135deg, rgb(122 62 46) 15%, hsla(46.42, 36.62%, 83.92%, 0) 80%), -webkit-linear-gradient(205deg, rgb(35 35 98) 100%, hsla(191.32, 50.68%, 56.45%, 0) 70%);
-            background: linear-gradient(50deg, #0077ad, #9c27b0);
-            min-height: 100%;
-            text-align: center;
-
-
-        }
-		
-		         #speed{
-	 text-align: center;
-	 font-family:Almarai,sans-serif;
-     width: 100%;
-     border: 1px solid ;
-     background-color: rgba(255,255,255,.8);
-     height: 44px;
-     padding: 3px 20px 3px 40px;
-     margin-bottom: 20px;
-     border-radius: 6px;
-     background-color: rgba(255,255,255,.8);
-     -webkit-transition: -webkit-box-shadow .3s ease-in-out;
-     transition: -webkit-box-shadow .3s ease-in-out;
-     transition: box-shadow .3s ease-in-out;
-     transition: box-shadow .3s ease-in-out,-webkit-box-shadow .3s ease-in-out;
-}
-    </style>
-	 <script type="text/javascript">
-           		if (getCookie("spexd")) {
-        speed.value=getCookie("spexd") || speed.firstElementChild.attributes.value.value;
-        }
-        	if (speed.value == "") {speed.value=speed.firstElementChild.attributes.value.value;}
-            </script>
-			
-	<script >
-
-var retrievedValues = getStoredValuesFromCookie();
-function populateSelectWithOptions() {
-    var e = document.getElementById("se");
-    e.innerHTML += '<option value="" hidden selected disabled >دخول بكرت سابق</option>';
-    for (var t = getStoredValuesFromCookie().reverse(), o = 0; o < t.length; o++) {
-        var n = document.createElement("option");
-        n.value = t[o],
-        n.text = t[o],
-        0 == o && (n.text = "اخر كرت :" + t[o]),
-        e.appendChild(n)
-    }
-    e.innerHTML += '<option value="relod">تحديث</option>'
-}
-populateSelectWithOptions(),
-document.getElementById("se").addEventListener("change", (function(e) {
-    "relod" !== e.target.value ? document.login.username.value = e.target.value : window.location.reload()
-}
-));
-
-
-
-
-</script>		
 </body>
 
 </html>
