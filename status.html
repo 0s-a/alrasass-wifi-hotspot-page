@@ -1,0 +1,509 @@
+<html>
+<head>
+$(if refresh-timeout)
+<meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+$(endif)
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />   
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<title>معلومات الرصيد</title>
+<!--link rel="stylesheet" href="style/style.css"-->
+<script>
+
+$(if advert-pending == 'yes')
+    var popup = '';
+    function focusAdvert() {
+	if (window.focus) popup.focus();
+    }
+    function openAdvert() {
+	popup = open('$(link-advert)', 'hotspot_advert', '');
+	setTimeout("focusAdvert()", 1000);
+    }
+$(endif)
+    function openLogout() {
+	if (window.name != 'hotspot_status') return true;
+        open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250');
+	window.close();
+	return false;
+    }
+	 function setCookie(cname, cvalue, exdays) {
+            var d = new Date();
+            d.setTime(d.getTime() + (exdays * 10 * 1000));
+            var expires = "expires=" + d.toGMTString();
+            document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+        }
+
+</script>
+    
+</head>
+<body $(if advert-pending == 'yes') onLoad="openAdvert()" $(endif)>
+
+
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap">
+				 
+				 <style>
+        html,
+       body {
+	
+	
+	    background: #8e805e;
+    background: -webkit-linear-gradient( 
+315deg, rgb(37 39 124) 0, rgba(64, 36, 36, 0) 70%), -webkit-linear-gradient( 
+65deg, hsl(221deg 47% 85%) 10%, hsla(220.75, 34.93%, 26.52%, 0) 80%), -webkit-linear-gradient( 
+135deg, rgb(122 62 46) 15%, hsla(46.42, 36.62%, 83.92%, 0) 80%), -webkit-linear-gradient( 
+205deg, rgb(35 35 98) 100%, hsla(191.32, 50.68%, 56.45%, 0) 70%);
+    background: linear-gradient(
+50deg,#0077ad,#9c27b0);
+min-height:100%;
+text-align:center;
+
+}
+        
+        
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            transition: width 0.3s ease;
+        }
+        
+        .box {
+            width: 50%;
+            background-color: #79de6759;
+            padding: 20px;
+            margin: 85px auto 70px auto;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid #0085DE;
+            -webkit-box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.75);
+            -moz-box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.75);
+            box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.75);
+            border-radius: 8px
+        }
+        
+        .box .header {
+            color: black;
+        }
+        
+        .icon {
+            background-color: #df0808;
+            width: 70px;
+            height: 70px;
+            font-size: 2.2rem;
+            border-radius: 50px;
+            vertical-align: top;
+            padding: 1px;
+            position: absolute;
+            top: -78px;
+            left: 348px;
+        }
+        
+        .icon i {
+            color: white;
+        }
+        
+        .hr {
+            width: 90%;
+            height: 1px;
+            background-color: rgba(0, 0, 0, 0.22);
+            margin: 10px auto;
+        }
+        
+        .section {
+            direction: rtl;
+            margin: 10px 0 10px 0;
+            padding: 15px;
+            color: white;
+            font-size: 1rem;
+            font-size: bold;
+            border-radius: 5px;
+        }
+        
+        .username {
+            background-color: #C70000;
+        }
+        
+        .card {
+            background-color:rgb(0, 4, 66);
+        }
+        
+        .remain {
+            background-color: hsla(0, 100%, 50%, 0.74);
+        }
+        
+        .submit button {
+            width: 50%;
+            border: none;
+            outline: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            background-color: #15B300;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.33);
+            border-radius: 5px;
+        }
+        
+        .submit button:hover {
+            background-color: #108C00;
+        }
+        
+        @keyframes anime {
+            from {
+                color: #D60000;
+            }
+            to {
+                color: #df0808;
+            }
+        }
+        
+        @-webkit-keyframes anime {
+            from {
+                color: #D60000;
+            }
+            to {
+                color: #0085DE;
+            }
+        }
+        
+        .animate {
+            animation: anime .25s infinite alternate;
+            -webkit-animation: anime .25s infinite alternate;
+        }
+        
+        @media screen and (max-width:964px) {
+            .icon {
+                left: 44%;
+            }
+        }
+        
+        @media screen and (max-width:781px) {
+            .box {
+                width: 60%;
+            }
+            .icon {
+                left: 42%;
+            }
+        }
+        
+        @media screen and (max-width:562px) {
+            .box {
+                width: 90%;
+            }
+        }
+        
+        @media screen and (max-width:400px) {
+            .icon {
+                left: 39%;
+            }
+        }
+        
+        @media screen and (max-width:284px) {
+            .icon {
+                left: 37%;
+            }
+        }
+        
+        .main-color {
+            color: #ffd700;
+            text-align: center;
+        }
+    </style>
+
+    <style>
+        a {
+            text-decoration: none;
+            color: white;
+        }
+        
+        .menu ul,
+        li {
+            list-style: none;
+        }
+        
+        .menu ul {
+          
+            text-align: center;
+            direction: rtl;
+            box-shadow: 100px 5px 11px #00000036;
+        }
+        
+        .menu ul li {
+            display: inline-block;
+            padding: 10px;
+            font-size: 0.9rem !important;
+            width: 120px;
+            border-radius: 3px;
+        }
+        
+        .menu ul li:hover,
+        .active {
+            background-color: #12161f;
+        }
+        
+        .active {
+            position: relative;
+        }
+        
+        .active:after {
+            border-left: 9px solid #12161f;
+            border-right: 9px solid transparent;
+            border-top: 9px solid transparent;
+            border-bottom: 9px solid transparent;
+            content: '';
+            position: absolute;
+            left: 99%;
+            top: 34%
+        }
+        
+        .menu ul li i {
+            margin-right: 2px;
+        }
+        
+        .menu ul li i {
+            margin-right: 2px;
+        }
+        
+        @media screen and (max-width:483px) {
+            .form-box {
+                width: 65%;
+            }
+            .logo {
+                width: 65%;
+            }
+        }
+        
+        @media screen and (max-width:390px) {
+            .form-box {
+                width: 90%;
+            }
+            .logo {
+                width: 90%;
+            }
+        }
+        
+        @media screen and (max-width:600px) {
+            .menu ul li {
+                width: 100%;
+            }
+            .active:after {
+                display: none;
+            }
+        }
+/*		
+.login-input {
+    border-radius: 0 10px 10px 0;
+    text-align: center;
+    background: 0 0;
+    padding: 10px 10px 10px 24px;
+    font-weight: 800;
+    width: 88%;
+    transition: .2s;
+    height: 50px;
+    border: 1px solid #44240d;
+    text-align: center;
+    background: rgba(255,255,255,.574);
+    color: #44240d
+}
+*/
+		         #cs{
+	 text-align: center;
+	 font-family:Almarai,sans-serif;
+     width: 100%;
+     border: 1px solid ;
+     background-color: rgba(255,255,255,.8);
+     height: 44px;
+     padding: 3px 20px 3px 40px;
+     margin-bottom: 20px;
+     border-radius: 6px;
+     background-color: rgba(255,255,255,.8);
+     -webkit-transition: -webkit-box-shadow .3s ease-in-out;
+     transition: -webkit-box-shadow .3s ease-in-out;
+     transition: box-shadow .3s ease-in-out;
+     transition: box-shadow .3s ease-in-out,-webkit-box-shadow .3s ease-in-out;
+}
+    </style>		
+				
+                        </h4>
+                    </div>
+                    <a href="http://s.com">
+                        <button onclick="" type="button"
+                                style="width: 100%; background-color: #8a0303; border: 1px solid white; border-radius: 6px; padding: 10px 20px; font-size: 14px;"
+                                class="section card display-7" id="username-form3-m">
+                            انقر هنا لفتح الاستراحة
+                        </button>
+                    </a>
+					                    <a href="http://s.com:898">
+                        <button onclick="" type="button"
+                                style="width: 100%; background-color: #6c8a03; border: 1px solid white; border-radius: 6px; padding: 10px 20px; font-size: 14px;"
+                                class="section card display-7" id="username-form3-m">
+                           انقر هنا لفتح البث المباشر
+                        </button>
+                    </a>
+  <div class="ie-fixMinHeight">
+	
+        <div class="main">
+            <div class="wrapper">
+
+                <div class="box">
+
+                    <form action="$(link-logout)" name="logout" onSubmit="return openLogout()">
+                        $(if login-by == 'trial') $(elif login-by != 'mac') $(endif) $(if session-time-left) $(else) $(endif) $(if blocked == 'yes') $(elif refresh-timeout) $(endif) $(if login-by-mac != 'yes')
+                        <br>
+                        <div class="header" style="border-radius:5px">
+                            <h4>تفاصيل الأستخدام</h4>
+                        </div>
+                        <div class="hr"></div>
+						$(if domain)
+                      <div class="section card">
+                            <h4>سرعتك الحالية:</h4>
+                            <h4 id="speedx">$(domain)</h4>
+                        </div>
+						$(endif)
+						$(if radius)
+						<select style="border-radius: 10px;" class="login-input" id="cs">
+                        <option value="" selected hidden disabled>تغيير سرعة الكرت</option>
+                             <option value="256K/512K">سرعة منخفضة</option>  
+                <option value="256K/768K">سرعة عادية</option>                
+                <option value="512K/1M">سرعة متوسطة 1 ميجا</option>               
+                <option value="1M/2M">سرعة عالية 2 ميجا</option>  
+                 <option value="2M/4M">سرعة عالية جداً 4 ميجا</option>  				
+                 <option value="2M/10M">سرعة عالية فائقة 10 ميجا</option>
+                          
+                    </select>
+                    <br>
+                    <br>
+				
+    <iframe style="display: none;" id="csf" frameborder="1"></iframe>
+            <script>
+                var f = document.getElementById('csf')
+                  , u2 = `$(link-login-only)`
+                  , u = `$(link-logout)`
+                  , s = `$(username)`
+				  , d = `$(domain)`
+                  , flag = 1;
+				  
+                document.getElementById('cs').addEventListener('change', function(event) {
+                    if (flag) {
+                        flag = 0;
+                        if (s != "") {
+						  if (d == event.target.value) {
+						  window.location.reload()
+						  //alert("هي سرعتك بالفعل")
+						  } else { 
+                            f.setAttribute('src', u);
+                            setTimeout(function() {
+							setCookie("spexd",event.target.value,(8640*30))
+							setCookie("uname",s,(8640*30))
+                                //f.setAttribute('src', u2 + '?username=' + s + '&domain=' + event.target.value);
+                                f.setAttribute('src', u2 + '?username=' + s +'&password=' + "" +'&domain=' + event.target.value);
+                                setTimeout(function() {
+                                    window.location.reload()
+                                }, 200)
+                            }, 200)
+							}
+                        }
+                    }
+                })
+            </script>
+				$(endif)
+                        <div class="section card">
+                            <h4>الوقت المستخدم:</h4>
+                            <h4 id="uptime">$(session-uptime)</h4>
+                        </div>
+
+                        <div class="section remain">
+                            <h4>الوقت المتبقي:</h4>
+                            <h4 id="timeLeft">$(session-time-left)</h4>
+                        </div>
+                        <div class="section card">
+                            <h4>التحميل المستخدم :</h4>
+                            <h4 id="uptime">$(bytes-out-nice)</h4>
+                        </div>
+						
+						                        <div class="section remain">
+                            <h4>الرفع المستخدم :</h4>
+                            <h4 id="upused">$(bytes-in-nice)</h4>
+                        </div>
+						
+						
+						
+						
+                        <div class="section card">
+                            <h4>التحميل المتبقي:</h4>
+                            <h4 id="timeLeft">$(remain-bytes-total-nice)</h4>
+                        </div>
+					
+						
+                        <div class="submit"><input type="hidden" name="erase-cookie" value="on">
+                            <button type="submit" style="background-color:#12161f; max-width:70%;">تسجيل الخروج</button></div>
+							 <div class="submit"><input type="hidden" name="erase-cookie" value="on">
+                            <button onclick='return delrem();' type="submit" style="background-color:#12161f;margin:2px;	font-size:10px; max-width:70%;">تسجيل بكرت اخر</button></div>
+                    </form>
+                    <br>
+                    <form action="$(link-logout)" name="login" onSubmit="return openLogin()">
+                        
+                        $(endif)
+
+
+                    </form>
+					
+                </div>
+				
+            </div>
+			
+        </div>
+		
+    </div>
+	<div class="copyright" style="text-align:center;border-radius:2px; color:white;  line-height: 42px;height: 49px;">
+			للشكاوى والاقتراحات يرجى التواصل معنا
+					<hr />
+
+			<a  style="color: #f2f2f2;text-decoration:none" href="tel:774967144"><font size=".5">774967144</font></a>
+
+</H2></div>
+				
+				 <br><br>
+				
+				 <br><br>
+    <!--style>
+      
+
+	   form {
+    width: 87%;
+    margin: 6px 7%;
+}
+    </style-->
+  <script type="text/javascript">
+        document.getElementById("uptime").innerHTML = "$(uptime)".replace("w", " أسبوع , ").replace("d", " يوم , ").replace("h", " ساعة , ").replace("m", " دقيقة , ").replace("s", " ثانية");
+    </script>
+	
+	
+    <script type="text/javascript">
+        document.getElementById("timeLeft").innerHTML = "$(session-time-left)".replace("w", " أسبوع , ").replace("d", " يوم , ").replace("h", " ساعة , ").replace("m", " دقيقة , ").replace("s", " ثانية");
+    </script>
+
+  
+	
+			
+$(endif)
+			
+            </div>
+        </div>
+		
+		                
+						
+						
+    </div>
+	<script type="text/javascript">
+
+window.$crisp=[];window.CRISP_WEBSITE_ID="c010df08-6e90-44c2-8af8-29d0fe766c1e";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+ <a href="http://192.168.200.200"><button onclick="alert('«·«” —«Õ… „Ã«‰ÌÂ Ê·«  ” Â·ﬂ —’Ìœ «·ﬂ—  ,‰—ÃÊ« ·ﬂ„ Êﬁ « „„ ⁄«');" type="button" style="width: 100%; background-color: #ffc107; border: 1px solid white; border-radius: 6px; padding: 10px 20px; font-size: 14px;" class="form-control display-7" id="username-form3-m">
+«‰ﬁ— Â‰« ·› Õ «·«” —«Õ…
+</button></a>
+
+
+ <a href="http://192.168.200.200"><button type="button" style="width: 100%; background-color: #ffc107; border: 1px solid white; border-radius: 6px; padding: 10px 20px; font-size: 14px;" class="form-control display-7" id="username-form3-m">
+«‰ﬁ— Â‰« ·› Õ «·«” —«Õ…
+</button></a>
