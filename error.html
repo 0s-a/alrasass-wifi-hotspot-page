@@ -1,20 +1,44 @@
-<html>
+<!doctype html>
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="pragma" content="no-cache">
     <meta http-equiv="expires" content="-1">
-    <title>Internet hotspot - Error</title>
+    <title>شبكة الرصاص — خطأ في الاتصال</title>
+    <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="style/style.css">
 </head>
 
 <body>
+    <!-- الأشكال المتحركة في الخلفية -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2" style="background: var(--danger)"></div>
+    <div class="bg-blob blob-3"></div>
+
     <div class="ie-fixMinHeight">
         <div class="main">
-            <div class="wrap">
-                <h1>Hotspot error: $(error)</h1>
-                <p class="info">Log in page: <a href="$(link-login)">$(link-login)</a></p>
+            <div class="wrap animated fadeIn text-center" style="border-color: rgba(239, 68, 68, 0.3);">
+                
+                <div class="mb-2">
+                    <h1 style="font-size: 24px; color: #fca5a5;">⚠️ عذراً، حدث خطأ</h1>
+                </div>
+
+                <div class="alert-error" style="font-size: 16px; margin: 24px 0;">
+                    $(error)
+                </div>
+
+                <p class="info" style="margin-bottom: 24px;">
+                    يرجى العودة إلى صفحة تسجيل الدخول والمحاولة مرة أخرى.
+                </p>
+
+                <a href="$(link-login)" style="text-decoration: none;">
+                    <button type="button" class="btn btn-primary">
+                        🔄 العودة لصفحة الدخول
+                    </button>
+                </a>
+
             </div>
         </div>
     </div>
