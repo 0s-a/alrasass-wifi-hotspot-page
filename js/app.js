@@ -283,21 +283,6 @@ function initAdsCarousel() {
     setInterval(updateImage, interval);
 }
 
-// ============================================
-// تحميل Crisp Chat
-// ============================================
-
-function loaded() {
-    window.$crisp = [];
-    window.CRISP_WEBSITE_ID = "3be22c2e-f1d6-40ab-9f50-23027ec36568";
-    (function () {
-        var d = document;
-        var s = d.createElement("script");
-        s.src = "https://client.crisp.chat/l.js";
-        s.async = 1;
-        d.getElementsByTagName("head")[0].appendChild(s);
-    })();
-}
 
 // ============================================
 // إعداد قائمة الكروت السابقة
