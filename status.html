@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl">
 
 <head>
+    <meta charset="utf-8">
     $(if refresh-timeout)
     <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
     $(endif)
-    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="pragma" content="no-cache">
     <meta http-equiv="expires" content="-1">
@@ -13,8 +13,9 @@
     <meta name="description" content="صفحة حالة الاتصال ومعلومات الرصيد لشبكة الرصاص">
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="style/style.css">
+    <script src="js/matches.js"></script>
     <script>
-        $(if advert-pending == 'yes')
+        // $(if advert-pending == 'yes')
         var popup = '';
         function focusAdvert() {
             if (window.focus) popup.focus();
@@ -23,7 +24,7 @@
             popup = open('$(link-advert)', 'hotspot_advert', '');
             setTimeout("focusAdvert()", 1000);
         }
-        $(endif)
+        // $(endif)
 
         function openLogout() {
             if (window.name != 'hotspot_status') return true;
@@ -193,6 +194,20 @@
                         $(endif)
                     </form>
 
+                </div>
+
+                <!-- جدول المباريات -->
+                <div class="matches-tabs mt-2 animated fadeIn">
+                    <button class="tab-btn" onclick="changeMatchDate('yesterday', this)">أمس</button>
+                    <button class="tab-btn active" onclick="changeMatchDate('today', this)">اليوم</button>
+                    <button class="tab-btn" onclick="changeMatchDate('tomorrow', this)">غداً</button>
+                </div>
+                <h3 id="current-date" class="text-center mb-1" style="color: var(--primary); font-size: 16px;"></h3>
+                <div id="matches-container">
+                    <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                        <span class="btn-loading" style="display: inline-block; width: 24px; height: 24px; border-top-color: var(--primary);"></span>
+                        <br><br>جاري جلب بيانات المباريات...
+                    </div>
                 </div>
 
                 <!-- معلومات التواصل -->
