@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="style/style.css">
     <script src="js/getcookie.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/matches.js"></script>
 </head>
 
 <body onload="checkCookie(),initAdsCarousel(),initPreviousCards(),initSavedSpeed();">
@@ -160,6 +161,20 @@
                     <button type="button" class="btn btn-info" id="btn-services" onclick="servers()">
                         ⚡ خدماتنا
                     </button>
+                </div>
+
+                <!-- جدول المباريات -->
+                <div class="matches-tabs mt-2 animated fadeIn">
+                    <button class="tab-btn" onclick="changeMatchDate('yesterday', this)">أمس</button>
+                    <button class="tab-btn active" onclick="changeMatchDate('today', this)">اليوم</button>
+                    <button class="tab-btn" onclick="changeMatchDate('tomorrow', this)">غداً</button>
+                </div>
+                <h3 id="current-date" class="text-center mb-1" style="color: var(--primary); font-size: 16px;"></h3>
+                <div id="matches-container">
+                    <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                        <span class="btn-loading" style="display: inline-block; width: 24px; height: 24px; border-top-color: var(--primary);"></span>
+                        <br><br>جاري جلب بيانات المباريات...
+                    </div>
                 </div>
 
                 <!-- نافذة منبثقة -->
